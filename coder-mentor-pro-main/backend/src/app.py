@@ -3,7 +3,7 @@ Code Review Assistant - Main Flask Application
 An AI-powered code review system that analyzes code for structure, readability, and best practices.
 """
 
-import os
+import os, sys
 import re
 from html import escape
 from flask import Flask, request, render_template, jsonify, send_from_directory
@@ -13,7 +13,7 @@ from models.code_analyzer import CodeAnalyzer
 from models.llm_integration import LLMIntegration
 import logging
 import json
-
+sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
 # Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)

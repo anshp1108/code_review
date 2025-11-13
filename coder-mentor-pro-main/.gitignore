@@ -18,3 +18,7 @@ node_modules/
 # misc
 npm-debug.log
 yarn-error.log
+# backend runtime
+backend/uploads/
+backend/reports/
+

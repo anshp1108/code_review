@@ -1,5 +1,7 @@
 Flask==2.3.3
-google-generative-ai
+Flask-Cors==4.0.0
 werkzeug==2.3.7
 python-dotenv==1.0.0
-Flask-Cors==4.0.0
+google-generative-ai
+gunicorn
+urllib3==1.26.15

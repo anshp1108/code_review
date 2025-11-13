@@ -83,8 +83,12 @@ def format_llm_review(review: dict) -> dict:
                     in_list = False
                 
                 html_parts.append('<div class="my-4 rounded-lg overflow-hidden bg-slate-900 text-slate-50"><pre class="p-4 overflow-x-auto"><code class="font-mono text-sm">')
-                in_code_block = True
-            continue
+        # Respect PORT and FLASK_DEBUG environment variables so the app can run
+        # correctly in Railway or other hosts. When using gunicorn (recommended)
+        # the server is started by the process manager and this block is not used.
+        port = int(os.environ.get('PORT', os.environ.get('FLASK_RUN_PORT', 5001)))
+        debug_env = os.environ.get('FLASK_DEBUG', 'False').lower() in ('1', 'true', 'yes')
+        app.run(debug=debug_env, host='0.0.0.0', port=port)
 
         if in_code_block:
             # Escape HTML inside code blocks to prevent rendering tags

@@ -88,7 +88,8 @@ const Results = () => {
       }
 
       try {
-        const res = await fetch(`http://localhost:5001/review/${filename}`, {
+        const API_BASE = (import.meta.env as any).VITE_API_URL || 'http://localhost:5001';
+        const res = await fetch(`${API_BASE}/review/${filename}`, {
           headers: { Accept: 'application/json' },
         });
 

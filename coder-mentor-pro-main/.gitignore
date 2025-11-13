@@ -1,24 +1,20 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+.env
+# build / dist
+dist/
+coder-mentor-pro-main/dist/
 
-node_modules
-dist
-dist-ssr
-*.local
+# runtime artifacts
+uploads/
+reports/
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+# python/node envs
+.venv/
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+
+# misc
+npm-debug.log
+yarn-error.log

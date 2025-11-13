@@ -1,0 +1,7 @@
+[build]
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[context.production.environment]
+  # Set VITE_API_URL in Netlify site settings to point to your Railway backend URL
+  # VITE_API_URL = "https://your-railway-backend.example"

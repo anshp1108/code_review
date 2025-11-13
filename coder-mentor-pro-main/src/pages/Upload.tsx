@@ -86,7 +86,9 @@ const Upload = () => {
       const formData = new FormData();
       formData.append('file', file);
 
-      const response = await fetch('http://localhost:5001/upload', {
+      const API_BASE = (import.meta.env as any).VITE_API_URL || 'http://localhost:5001';
+
+      const response = await fetch(`${API_BASE}/upload`, {
         method: 'POST',
         body: formData,
       });
